@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRightLeft, Copy, RotateCcw, Sparkles, Languages, Check } from "lucide-react";
+import {
+  ArrowRightLeft,
+  Copy,
+  RotateCcw,
+  Sparkles,
+  Languages,
+  Check,
+} from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,6 +23,7 @@ import { Separator } from "@/components/ui/separator";
 
 const LANGUAGES = [
   { code: "en", name: "English" },
+  { code: "bel", name: "Belgium" },
   { code: "es", name: "Spanish" },
   { code: "fr", name: "French" },
   { code: "de", name: "German" },
@@ -35,7 +43,7 @@ export default function Home() {
   const [inputText, setInputText] = useState("");
   const [outputText, setOutputText] = useState("");
   const [sourceLang, setSourceLang] = useState("en");
-  const [targetLang, setTargetLang] = useState("uz"); // Defaulting to Uzbek since user asked in Uzbek
+  const [targetLang, setTargetLang] = useState("uz");
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -65,7 +73,8 @@ export default function Home() {
     } catch (error) {
       toast({
         title: "Translation failed",
-        description: "Could not connect to the translation service. Please try again.",
+        description:
+          "Could not connect to the translation service. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -91,24 +100,23 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background to-muted/50 flex flex-col items-center p-4 md:p-8 font-sans">
-      {/* Header */}
       <header className="w-full max-w-5xl flex items-center justify-between mb-8 md:mb-12">
         <div className="flex items-center gap-2 text-primary">
           <div className="p-2 bg-primary/10 rounded-lg">
             <Languages className="w-6 h-6" />
           </div>
-          <h1 className="text-xl font-bold tracking-tight">Linguist<span className="text-muted-foreground font-normal">Flow</span></h1>
+          <h1 className="text-xl font-bold tracking-tight">
+            Linguist
+            <span className="text-muted-foreground font-normal">Flow</span>
+          </h1>
         </div>
         <div className="hidden md:flex items-center gap-4 text-sm text-muted-foreground">
           <span>Powered by LibreTranslate</span>
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="w-full max-w-5xl flex-1 flex flex-col">
         <Card className="border-0 shadow-xl bg-card/50 backdrop-blur-sm overflow-hidden flex flex-col md:flex-row h-auto md:h-[600px] relative ring-1 ring-border/50">
-            
-          {/* Source Side */}
           <div className="flex-1 flex flex-col p-6 md:p-8 border-b md:border-b-0 md:border-r border-border/50 bg-background/50">
             <div className="flex items-center justify-between mb-6">
               <Select value={sourceLang} onValueChange={setSourceLang}>
@@ -123,16 +131,16 @@ export default function Home() {
                   ))}
                 </SelectContent>
               </Select>
-              
+
               {inputText && (
-                 <Button 
-                    variant="ghost" 
-                    size="icon" 
-                    onClick={() => setInputText("")}
-                    className="text-muted-foreground hover:text-foreground"
-                 >
-                    <RotateCcw className="w-4 h-4" />
-                 </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setInputText("")}
+                  className="text-muted-foreground hover:text-foreground"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                </Button>
               )}
             </div>
 
@@ -143,27 +151,28 @@ export default function Home() {
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 onKeyDown={(e) => {
-                    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
-                        handleTranslate();
-                    }
+                  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                    handleTranslate();
+                  }
                 }}
               />
             </div>
 
             <div className="mt-6 flex items-center justify-between">
-               <span className="text-xs text-muted-foreground">{inputText.length} chars</span>
-               {/* Mobile Translate Button (visible only on small screens) */}
-               <Button 
-                 className="md:hidden rounded-full w-full ml-4" 
-                 onClick={handleTranslate} 
-                 disabled={isLoading || !inputText}
-               >
-                 {isLoading ? "Translating..." : "Translate"}
-               </Button>
+              <span className="text-xs text-muted-foreground">
+                {inputText.length} chars
+              </span>
+
+              <Button
+                className="md:hidden rounded-full w-full ml-4"
+                onClick={handleTranslate}
+                disabled={isLoading || !inputText}
+              >
+                {isLoading ? "Translating..." : "Translate"}
+              </Button>
             </div>
           </div>
 
-          {/* Swap Button (Absolute Center) */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 hidden md:block">
             <Button
               variant="outline"
@@ -175,7 +184,6 @@ export default function Home() {
             </Button>
           </div>
 
-          {/* Target Side */}
           <div className="flex-1 flex flex-col p-6 md:p-8 bg-muted/10">
             <div className="flex items-center justify-between mb-6">
               <Select value={targetLang} onValueChange={setTargetLang}>
@@ -205,51 +213,59 @@ export default function Home() {
             </div>
 
             <div className="flex-1 relative">
-               {isLoading ? (
-                   <div className="absolute inset-0 flex items-start justify-start pt-2 animate-pulse">
-                       <div className="space-y-3 w-full">
-                           <div className="h-6 bg-muted-foreground/10 rounded w-3/4"></div>
-                           <div className="h-6 bg-muted-foreground/10 rounded w-1/2"></div>
-                           <div className="h-6 bg-muted-foreground/10 rounded w-5/6"></div>
-                       </div>
-                   </div>
-               ) : (
-                  <Textarea
-                    readOnly
-                    placeholder="Translation will appear here"
-                    className="w-full h-full min-h-[200px] text-2xl md:text-3xl leading-relaxed bg-transparent border-0 focus-visible:ring-0 resize-none p-0 placeholder:text-muted-foreground/30 text-primary font-light"
-                    value={outputText}
-                  />
-               )}
+              {isLoading ? (
+                <div className="absolute inset-0 flex items-start justify-start pt-2 animate-pulse">
+                  <div className="space-y-3 w-full">
+                    <div className="h-6 bg-muted-foreground/10 rounded w-3/4"></div>
+                    <div className="h-6 bg-muted-foreground/10 rounded w-1/2"></div>
+                    <div className="h-6 bg-muted-foreground/10 rounded w-5/6"></div>
+                  </div>
+                </div>
+              ) : (
+                <Textarea
+                  readOnly
+                  placeholder="Translation will appear here"
+                  className="w-full h-full min-h-[200px] text-2xl md:text-3xl leading-relaxed bg-transparent border-0 focus-visible:ring-0 resize-none p-0 placeholder:text-muted-foreground/30 text-primary font-light"
+                  value={outputText}
+                />
+              )}
             </div>
 
             <div className="mt-6 flex justify-end">
-                <Button 
-                    size="lg" 
-                    className="hidden md:flex rounded-full px-8 shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all"
-                    onClick={handleTranslate}
-                    disabled={isLoading || !inputText}
-                >
-                    {isLoading ? (
-                        <span className="flex items-center gap-2">
-                            <span className="w-2 h-2 bg-current rounded-full animate-bounce" />
-                            <span className="w-2 h-2 bg-current rounded-full animate-bounce delay-75" />
-                            <span className="w-2 h-2 bg-current rounded-full animate-bounce delay-150" />
-                        </span>
-                    ) : (
-                        <>
-                           Translate <Sparkles className="w-4 h-4 ml-2" />
-                        </>
-                    )}
-                </Button>
+              <Button
+                size="lg"
+                className="hidden md:flex rounded-full px-8 shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all"
+                onClick={handleTranslate}
+                disabled={isLoading || !inputText}
+              >
+                {isLoading ? (
+                  <span className="flex items-center gap-2">
+                    <span className="w-2 h-2 bg-current rounded-full animate-bounce" />
+                    <span className="w-2 h-2 bg-current rounded-full animate-bounce delay-75" />
+                    <span className="w-2 h-2 bg-current rounded-full animate-bounce delay-150" />
+                  </span>
+                ) : (
+                  <>
+                    Translate <Sparkles className="w-4 h-4 ml-2" />
+                  </>
+                )}
+              </Button>
             </div>
           </div>
         </Card>
-        
+
         <div className="mt-8 text-center md:text-left">
-            <p className="text-sm text-muted-foreground/60">
-                Tip: Press <kbd className="font-mono bg-muted/50 px-1 rounded text-foreground">Ctrl</kbd> + <kbd className="font-mono bg-muted/50 px-1 rounded text-foreground">Enter</kbd> to translate quickly.
-            </p>
+          <p className="text-sm text-muted-foreground/60">
+            Tip: Press{" "}
+            <kbd className="font-mono bg-muted/50 px-1 rounded text-foreground">
+              Ctrl
+            </kbd>{" "}
+            +{" "}
+            <kbd className="font-mono bg-muted/50 px-1 rounded text-foreground">
+              Enter
+            </kbd>{" "}
+            to translate quickly.
+          </p>
         </div>
       </main>
     </div>
